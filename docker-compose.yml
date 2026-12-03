@@ -1,0 +1,13 @@
+services:
+  employee-rag:
+    build: .
+    container_name: employee_rag_app
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./chroma_db:/app/chroma_db
+      - ./data:/app/data
+      - ./app:/app/app
+    env_file:
+      - .env
+    restart: unless-stopped
